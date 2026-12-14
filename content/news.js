@@ -9,6 +9,7 @@
 
 window.NEWS = [
   { date: "Nov 2026", text: "Gave a guest lecture on <strong>Agents and Autonomy</strong> in an AI course." },
+  { date: "Nov 2026", text: `Gave a guest lecture on <strong>AI Agents and Autonomy</strong> in the Ethics in AI course at Portland State University.` },
   { date: "Nov 2026", text: "Dissertation proposal defense at Portland State University." },
   { date: "Jul 2026", text: `Our survey <em>Engagingness in Open-Domain Dialogue Systems</em> was shortlisted for the <strong>ACRT Rising Star 2025</strong> initiative.` },
   { date: "Jul 2026", text: `Received Portland State University's <strong>Certificate of Academic Excellence</strong> for the third consecutive term (Fall 2025, Winter 2026, Spring 2026).` },
