@@ -14,7 +14,7 @@ window.PROFILE = {
   initials: "EM",
   role: "Ph.D. Student in Computer Science · Portland State University",
 
-  photo: "images/profile.jpg",
+  photo: "images/Ekata_Mitra.jpg",
   cv: "files/cv.pdf",
 
   bio: [
