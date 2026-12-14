@@ -23,6 +23,11 @@ window.EDUCATION = [
 
 window.TALKS = [
   {
+    what:   "<strong>[Guest Lecture]</strong> Agents and Autonomy, AI course",   // TODO: add course number and university
+    detail: "",
+    when:   "Nov 2026"
+  },
+  {
     what:   "<strong>[Proposal Defense]</strong> Ph.D. Dissertation Proposal, Portland State University",
     detail: "",
     when:   "Nov 2026"

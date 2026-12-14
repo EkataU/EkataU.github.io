@@ -178,7 +178,7 @@
   renderNews();
   renderPublications();
   renderEntries("education", "Education", window.EDUCATION);
-  renderEntries("talks", "Talks", window.TALKS);
+  renderEntries("talks", "Talks &amp; Teaching", window.TALKS);
   renderService();
   renderFooter();
   watchScroll();
