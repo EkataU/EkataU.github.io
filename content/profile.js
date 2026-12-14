@@ -40,7 +40,7 @@ window.PROFILE = {
   links: [
     { label: "Email",          url: "mailto:ekata@pdx.edu" },
     { label: "CV",             url: "files/cv.pdf" },
-    { label: "Google Scholar", url: "https://scholar.google.com/citations?user=GjmC2wsAAAAJ&hl=en" },
+    { label: "Google Scholar", url: "https://scholar.google.com/citations?user=iphXOPIAAAAJ&hl=en" },
     { label: "OpenReview",     url: "https://openreview.net/profile?id=~Ekata_Mitra1" },
     { label: "GitHub",         url: "https://github.com/EkataU" },
     { label: "LinkedIn",       url: "https://www.linkedin.com/in/ekatamitra/" }
