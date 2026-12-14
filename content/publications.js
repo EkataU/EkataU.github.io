@@ -64,6 +64,7 @@ window.PUBLICATIONS = [
     badge:   "Journal 2026",
     venue:   "AI, Computer Science and Robotics Technology",
     group:   "nlp",
+    award:   "ACRT Rising Star 2025 · Shortlisted",
     links:   {}
   },
   {

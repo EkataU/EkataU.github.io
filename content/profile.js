@@ -49,6 +49,8 @@ window.PROFILE = {
   // HONORS & AWARDS: shown in a small box under your photo.
   // One { title, year } per award, newest first. Delete all lines to hide the box.
   awards: [
+    { title: "ACRT Rising Star 2025 (shortlisted): survey on engagingness in dialogue systems", year: "2026" },
+    { title: "Certificate of Academic Excellence, Portland State University (Fall 2025, Winter 2026, Spring 2026)", year: "2025–26" },
     { title: "Editor's Pick, Optics Continuum (deep-tissue fluorescence imaging paper)", year: "2022" }
   ],
 

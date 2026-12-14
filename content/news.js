@@ -9,6 +9,8 @@
 
 window.NEWS = [
   { date: "Nov 2026", text: "Dissertation proposal defense at Portland State University." },
+  { date: "Jul 2026", text: `Our survey <em>Engagingness in Open-Domain Dialogue Systems</em> was shortlisted for the <strong>ACRT Rising Star 2025</strong> initiative.` },
+  { date: "Jul 2026", text: `Received Portland State University's <strong>Certificate of Academic Excellence</strong> for the third consecutive term (Fall 2025, Winter 2026, Spring 2026).` },
   { date: "2026",     text: `<em>GRIPS</em> accepted to <strong>PACLIC 2026</strong>! Preprint on <a href="https://arxiv.org/abs/2611.02314" target="_blank" rel="noopener">arXiv</a>.` },
   { date: "2026",     text: `<em>Choosing the Right Language Mode at Inference Time</em> accepted to <strong>Findings of EMNLP 2026</strong>!` },
   { date: "2026",     text: `<em>ThreadSumm</em> accepted to <strong>ACL 2026</strong>!` }
