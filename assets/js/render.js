@@ -28,6 +28,12 @@
   }
 
   /* ---------- PROFILE ---------- */
+  function awardsHTML(list) {
+    if (!list || !list.length) return "";
+    return '<div class="awards"><h4>Honors &amp; Awards</h4><ul>' + list.map(function (a) {
+      return '<li>' + esc(a.title) + (a.year ? ' <span class="yr">' + esc(a.year) + '</span>' : '') + '</li>';
+    }).join("") + '</ul></div>';
+  }
   function renderProfile() {
     var p = window.PROFILE; if (!p) return;
     var links = p.links.map(function (l) {
@@ -47,6 +53,7 @@
         '<img class="photo" src="' + esc(p.photo) + '" alt="' + esc(p.name) + '" ' +
           'onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'">' +
         '<div class="photo placeholder" style="display:none">' + esc(p.initials) + '</div>' +
+        awardsHTML(p.awards) +
       '</div>';
 
     if (p.cv) $("nav-cv").href = p.cv;
@@ -159,6 +166,13 @@
       ' · Last updated ' + esc(p.lastUpdated) + '</p>';
   }
 
+  // show the name in the top bar only after scrolling past the big name
+  function watchScroll() {
+    var nav = document.querySelector(".nav"), h1 = document.querySelector("#profile h1");
+    function check() { nav.classList.toggle("scrolled", h1.getBoundingClientRect().bottom < 60); }
+    window.addEventListener("scroll", check, { passive: true }); check();
+  }
+
   renderProfile();
   renderResearch();
   renderNews();
@@ -167,4 +181,5 @@
   renderEntries("talks", "Talks", window.TALKS);
   renderService();
   renderFooter();
+  watchScroll();
 })();

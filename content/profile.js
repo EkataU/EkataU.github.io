@@ -5,6 +5,7 @@
           (or change the "photo" path below). Until that file exists, the site
           shows a circle with your initials instead.
    CV:    put your CV in the  files/  folder and name it  cv.pdf
+   AWARDS: see the awards list below (shown under your photo).
    BIO:   each "..." in the bio list is one paragraph. You can use simple HTML
           inside: <strong>bold</strong>, <em>italic</em>, <a href="URL">link</a>
    ============================================================================ */
@@ -43,6 +44,12 @@ window.PROFILE = {
     { label: "OpenReview",     url: "https://openreview.net/profile?id=~Ekata_Mitra1" },
     { label: "GitHub",         url: "https://github.com/EkataU" },
     { label: "LinkedIn",       url: "https://www.linkedin.com/in/ekatamitra/" }
+  ],
+
+  // HONORS & AWARDS: shown in a small box under your photo.
+  // One { title, year } per award, newest first. Delete all lines to hide the box.
+  awards: [
+    { title: "Editor's Pick, Optics Continuum (deep-tissue fluorescence imaging paper)", year: "2022" }
   ],
 
   // Email written out as text (some browsers block "mailto" links)

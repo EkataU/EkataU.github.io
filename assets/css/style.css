@@ -32,12 +32,7 @@
   --panel: #f7f8fa;     /* lab bench background */
   --max: 860px;         /* maximum width of the content column */
 }
-@media (prefers-color-scheme: dark) {          /* automatic dark mode */
-  :root {
-    --bg: #15171a; --text: #e6e6e6; --muted: #9aa1aa; --line: #2a2e33;
-    --accent: #7fb0ff; --badge-bg: #1e2a3d; --good: #4cc38a; --bad: #ff7b72; --panel: #1b1e22;
-  }
-}
+/* The site always uses the light colors above (no automatic dark mode). */
 
 
 /* ============================================================================
@@ -68,7 +63,8 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
   padding: 14px max(24px, calc((100% - var(--max)) / 2 + 24px));
   font-family: "Inter", system-ui, sans-serif;
 }
-.brand { color: var(--text); font-weight: 600; }
+.brand { color: var(--text); font-weight: 600; opacity: 0; transition: opacity .25s; pointer-events: none; }
+.nav.scrolled .brand { opacity: 1; pointer-events: auto; }   /* name appears in the bar only after scrolling past the big name */
 .nav nav { display: flex; gap: 20px; font-size: 0.92rem; }
 .nav nav a { color: var(--muted); }
 .nav nav a:hover { color: var(--accent); text-decoration: none; }
@@ -94,6 +90,17 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
   place-items: center; background: var(--badge-bg); color: var(--accent);
   font-family: "Inter", sans-serif; font-size: 2.6rem; font-weight: 600;
 }
+
+
+/* honors & awards box under the photo */
+.photo-wrap { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.awards { width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-family: "Inter", sans-serif; }
+.awards h4 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--award); margin-bottom: 6px; }
+.awards ul { list-style: none; }
+.awards li { font-size: 0.82rem; line-height: 1.4; padding: 5px 0; border-top: 1px solid var(--line); }
+.awards li:first-child { border-top: none; }
+.awards li .yr { color: var(--muted); font-size: 0.75rem; }
+.awards li::before { content: "★ "; color: var(--award); }
 
 
 /* ============================================================================
@@ -294,7 +301,7 @@ footer {
 @media (max-width: 680px) {
   body { font-size: 16px; }
   .profile { grid-template-columns: 1fr; gap: 24px; padding-top: 36px; }
-  .photo-wrap { order: -1; }
+  .photo-wrap { order: -1; align-items: flex-start; }
   .photo { width: 140px; height: 140px; }
   .photo.placeholder { font-size: 1.9rem; }
   .nav nav { gap: 12px; font-size: 0.85rem; }
