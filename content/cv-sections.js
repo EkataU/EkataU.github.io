@@ -37,9 +37,7 @@ window.SERVICE = {
     { label: "OpenReview", url: "https://openreview.net/profile?id=~Ekata_Mitra1" }
   ],
   roles: [
-    // TODO: replace these placeholder venues with your real ones
-    { role: "Reviewer",         venues: "Conference 2026, Conference 2025" },
-    { role: "Sub-reviewer",     venues: "Conference 2024" },
-    { role: "Journal Reviewer", venues: "Journal Name" }
+    { role: "Conference Reviewer", venues: "ACL Rolling Review (ARR), May 2026" },
+    { role: "Journal Reviewer",    venues: "Frontiers in Cardiovascular Medicine (2026) · Computational Intelligence, Wiley (2025)" }
   ]
 };
