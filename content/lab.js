@@ -5,7 +5,8 @@
    You can freely edit the text below: titles, descriptions, the "effect" line.
 
    "demo" must match one of the animations that exist in assets/js/lab.js:
-       "multilingual", "grips", "microscopy", "antenna"
+       "multilingual", "grips", "microscopy"
+   (an "antenna" animation also exists in assets/js/lab.js if you want it back)
    To remove an experiment, delete its block. To reorder, move blocks.
    ============================================================================ */
 
@@ -40,15 +41,5 @@ window.LAB = [
     question: "A glass cannula can carry light deep into tissue, but the image that comes out is scrambled. Can a neural network unscramble it?",
     setup:    "The cannula delivers light and collects fluorescence, but the camera sees only a scrambled intensity pattern. A separate deep network per cannula learns to map that pattern back to the image. Press Play to watch training. (Simulated pattern for illustration.)",
     effect:   "Once trained, the network reconstructs a widefield image from a single camera frame, so imaging speed is limited mainly by fluorophore brightness and camera frame rate, not by scanning."
-  },
-  {
-    demo:     "antenna",
-    label:    "Antenna Arrays",
-    title:    "A particle swarm that shapes radio beams",
-    paper:    "Side Lobe Level Control in Linear Dipole Antenna Array Synthesis with Craziness-Based PSO · Wide Null Control Using PSO",
-    badge:    "IEEE iEECON 2017",
-    question: "How should 12 antenna elements be weighted so the beam is strong where we want it and quiet everywhere else?",
-    setup:    "A swarm of 30 candidate solutions searches over the element amplitudes. Each iteration the pattern is recomputed and the best design so far is drawn. This one is a real optimization running in your browser (simplified array model).",
-    effect:   "Starting from a uniform array (side lobes around −13 dB), the swarm pushes side lobes far lower, or carves a deep wide null in a chosen direction, without moving the main beam."
   }
 ];

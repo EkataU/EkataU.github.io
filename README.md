@@ -112,7 +112,7 @@ Section **A** at the top: change `--accent: #1a5fb4;` to any color.
 | EXP 01 | `multilingual` | Findings of EMNLP 2026 | T / EN / TEN modes per language, then the reliability gate picks one |
 | EXP 02 | `grips` | PACLIC 2026 | Direct SQL fails on grounding → GRIPS stages I–III fix it (illustrative table) |
 | EXP 03 | `microscopy` | Optics Continuum 2022 | Scrambled cannula frame → network reconstruction while training (simulated) |
-| EXP 04 | `antenna` | iEECON 2017 | A real particle-swarm optimization of a 12-element array, running live |
+| (hidden) | `antenna` | iEECON 2017 | Particle-swarm antenna array optimization. Not shown; add its block back to `content/lab.js` to show it |
 
 Adding a **new** experiment needs a new animation in `assets/js/lab.js` (follow the pattern of the existing ones). The text alone goes in `content/lab.js`.
 
