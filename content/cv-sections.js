@@ -31,6 +31,11 @@ window.TALKS = [
     what:   "<strong>[Proposal Defense]</strong> Ph.D. Dissertation Proposal, Portland State University",
     detail: "",
     when:   "Nov 2026"
+  },
+  {
+    what:   "<strong>[Guest Lecture]</strong> Social, Ethical and Legal Implications of Computing, Portland State University",
+    detail: "",
+    when:   "Fall 2025"
   }
 ];
 
