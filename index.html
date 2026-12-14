@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  EKATA MITRA — ACADEMIC HOMEPAGE
+  ============================================================================
+  You usually do NOT need to edit this file.
+
+  The WORDS on the site live in the  content/  folder, one file per section:
+     content/profile.js       name, photo, bio, links
+     content/research.js      research interest cards + tags
+     content/lab.js           text of the interactive experiments
+     content/news.js          news items
+     content/publications.js  papers
+     content/cv-sections.js   education, talks, professional service
+
+  This file is only the page SKELETON: it lists the sections in order and
+  loads the scripts that fill them in. To reorder sections on the page,
+  move the <section> blocks below.
+
+  See README.md for step-by-step instructions.
+  ============================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ekata Mitra</title>
+  <meta name="description" content="Ekata Mitra — Ph.D. student in Computer Science at Portland State University (PortNLP Lab). Research interests in NLP, LLM reasoning, and inference-time methods.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- 1. NAVIGATION BAR -->
+  <header class="nav">
+    <a class="brand" href="#">Ekata Mitra</a>
+    <nav>
+      <a href="#research">Research</a>
+      <a href="#lab">Lab</a>
+      <a href="#news">News</a>
+      <a href="#publications">Publications</a>
+      <a href="#service">Service</a>
+      <a href="files/cv.pdf" target="_blank" id="nav-cv">CV</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 2. PROFILE          ← filled from content/profile.js -->
+    <section class="profile" id="profile"></section>
+
+    <!-- 3. RESEARCH         ← filled from content/research.js -->
+    <section class="section" id="research"></section>
+
+    <!-- 4. LAB BENCH        ← text from content/lab.js, animations from assets/js/lab.js -->
+    <section class="section" id="lab"></section>
+
+    <!-- 5. NEWS             ← filled from content/news.js -->
+    <section class="section" id="news"></section>
+
+    <!-- 6. PUBLICATIONS     ← filled from content/publications.js -->
+    <section class="section" id="publications"></section>
+
+    <!-- 7. EDUCATION        ← filled from content/cv-sections.js -->
+    <section class="section" id="education"></section>
+
+    <!-- 8. TALKS            ← filled from content/cv-sections.js -->
+    <section class="section" id="talks"></section>
+
+    <!-- 9. SERVICE          ← filled from content/cv-sections.js -->
+    <section class="section" id="service"></section>
+  </main>
+
+  <!-- 10. FOOTER -->
+  <footer id="footer"></footer>
+
+  <!-- If JavaScript is turned off, say so instead of showing an empty page -->
+  <noscript><p style="text-align:center;padding:2rem">Please enable JavaScript to view this page.</p></noscript>
+
+  <!-- CONTENT (your words) -->
+  <script src="content/profile.js"></script>
+  <script src="content/research.js"></script>
+  <script src="content/lab.js"></script>
+  <script src="content/news.js"></script>
+  <script src="content/publications.js"></script>
+  <script src="content/cv-sections.js"></script>
+
+  <!-- CODE (turns the content into the page; normally no need to edit) -->
+  <script src="assets/js/render.js"></script>
+  <script src="assets/js/lab.js"></script>
+</body>
+</html>

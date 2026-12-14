@@ -1,0 +1,170 @@
+/* ============================================================================
+   render.js — builds every section of the page from the files in content/
+   ----------------------------------------------------------------------------
+   You normally don't need to edit this file. Each function below fills one
+   <section> in index.html:
+
+     renderProfile()      → #profile       (content/profile.js)
+     renderResearch()     → #research      (content/research.js)
+     renderNews()         → #news          (content/news.js)
+     renderPublications() → #publications  (content/publications.js)
+     renderEntries()      → #education, #talks
+     renderService()      → #service       (content/cv-sections.js)
+     renderFooter()       → #footer
+
+   The Lab section is built separately by assets/js/lab.js.
+   ============================================================================ */
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  // Escape plain text so characters like & and < display correctly
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function ext(url) {               // open outside links in a new tab
+    return /^https?:/.test(url) ? ' target="_blank" rel="noopener"' : "";
+  }
+
+  /* ---------- PROFILE ---------- */
+  function renderProfile() {
+    var p = window.PROFILE; if (!p) return;
+    var links = p.links.map(function (l) {
+      return '<a href="' + esc(l.url) + '"' + ext(l.url) + '>' + esc(l.label) + '</a>';
+    }).join('<span class="sep">/</span>');
+
+    $("profile").innerHTML =
+      '<div class="profile-text">' +
+        '<h1>' + esc(p.name) + '</h1>' +
+        '<p class="role">' + esc(p.role) + '</p>' +
+        p.bio.map(function (b) { return '<p>' + b + '</p>'; }).join("") +
+        '<p class="links">' + links + '</p>' +
+        '<p class="email">' + esc(p.emailText) + '</p>' +
+      '</div>' +
+      // Photo: if images/profile.jpg is missing, fall back to the initials circle
+      '<div class="photo-wrap">' +
+        '<img class="photo" src="' + esc(p.photo) + '" alt="' + esc(p.name) + '" ' +
+          'onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'">' +
+        '<div class="photo placeholder" style="display:none">' + esc(p.initials) + '</div>' +
+      '</div>';
+
+    if (p.cv) $("nav-cv").href = p.cv;
+  }
+
+  /* ---------- RESEARCH INTERESTS ---------- */
+  function renderResearch() {
+    var r = window.RESEARCH; if (!r) return;
+    $("research").innerHTML =
+      '<h2>Research Interests</h2>' +
+      '<div class="themes">' + r.cards.map(function (c) {
+        return '<div class="theme"><h3>' + esc(c.title) + '</h3><p>' + esc(c.text) + '</p></div>';
+      }).join("") + '</div>' +
+      '<ul class="tags">' + r.tags.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") + '</ul>';
+  }
+
+  /* ---------- NEWS ---------- */
+  var NEWS_VISIBLE = 6;
+  function renderNews() {
+    var n = window.NEWS || [];
+    var rows = n.map(function (item, i) {
+      return '<tr class="' + (i >= NEWS_VISIBLE ? "more" : "") + '">' +
+             '<td class="date">' + esc(item.date) + '</td><td>' + item.text + '</td></tr>';
+    }).join("");
+    $("news").innerHTML = '<h2>News</h2><table class="news">' + rows + '</table>' +
+      (n.length > NEWS_VISIBLE ? '<button class="text-btn" id="news-more">Show all news</button>' : "");
+    var btn = $("news-more");
+    if (btn) btn.onclick = function () { $("news").classList.toggle("expanded");
+      btn.textContent = $("news").classList.contains("expanded") ? "Show less" : "Show all news"; };
+  }
+
+  /* ---------- PUBLICATIONS ---------- */
+  function highlightMe(authors) {
+    var me = window.PROFILE ? window.PROFILE.name : "";
+    return esc(authors).replace(esc(me), '<span class="me">' + esc(me) + '</span>');
+  }
+  function paperHTML(p) {
+    var title = p.url
+      ? '<a class="title" href="' + esc(p.url) + '"' + ext(p.url) + '>' + esc(p.title) + '</a>'
+      : '<span class="title">' + esc(p.title) + '</span>';
+    var links = Object.keys(p.links || {}).map(function (k) {
+      return '<a href="' + esc(p.links[k]) + '"' + ext(p.links[k]) + '>' + esc(k) + '</a>';
+    }).join("");
+    return '<li>' + title +
+      '<div class="authors">' + highlightMe(p.authors) + '</div>' +
+      '<div class="venue"><span class="badge">' + esc(p.badge) + '</span>' + esc(p.venue) +
+        (p.award ? ' · <strong class="award">' + esc(p.award) + '</strong>' : '') + '</div>' +
+      (links ? '<div class="plinks">' + links + '</div>' : '') +
+      '</li>';
+  }
+  function renderPublications() {
+    var pubs = window.PUBLICATIONS || [], groups = window.PUB_GROUPS || [];
+    var scholar = (window.PROFILE.links.filter(function (l) { return /scholar/i.test(l.label); })[0] || {}).url;
+
+    var html = '<h2>Publications</h2>' +
+      '<p class="note">' + pubs.length + ' publications' +
+        (scholar ? ' · full list on <a href="' + esc(scholar) + '" target="_blank" rel="noopener">Google Scholar</a>' : '') + '</p>' +
+      '<div class="filters"><button class="active" data-f="all">All</button>' +
+        groups.map(function (g) { return '<button data-f="' + g.key + '">' + esc(g.label) + '</button>'; }).join("") +
+      '</div>';
+
+    groups.forEach(function (g) {
+      var list = pubs.filter(function (p) { return p.group === g.key; });
+      if (!list.length) return;
+      html += '<div class="pub-group" data-g="' + g.key + '">' +
+              '<h3 class="group">' + esc(g.heading) + '</h3>' +
+              '<ul class="pubs">' + list.map(paperHTML).join("") + '</ul></div>';
+    });
+    $("publications").innerHTML = html;
+
+    // filter buttons
+    var buttons = document.querySelectorAll("#publications .filters button");
+    buttons.forEach(function (b) {
+      b.onclick = function () {
+        buttons.forEach(function (x) { x.classList.remove("active"); });
+        b.classList.add("active");
+        document.querySelectorAll("#publications .pub-group").forEach(function (el) {
+          el.style.display = (b.dataset.f === "all" || el.dataset.g === b.dataset.f) ? "" : "none";
+        });
+      };
+    });
+  }
+
+  /* ---------- EDUCATION / TALKS ---------- */
+  function renderEntries(id, heading, items) {
+    if (!items || !items.length) { $(id).style.display = "none"; return; }
+    $(id).innerHTML = '<h2>' + heading + '</h2><ul class="entries">' + items.map(function (e) {
+      return '<li><div>' + e.what + (e.detail ? '<br><span class="sub">' + esc(e.detail) + '</span>' : '') +
+             '</div><div class="when">' + esc(e.when) + '</div></li>';
+    }).join("") + '</ul>';
+  }
+
+  /* ---------- SERVICE ---------- */
+  function renderService() {
+    var s = window.SERVICE; if (!s) return;
+    var prof = (s.profiles || []).map(function (l) {
+      return '<a href="' + esc(l.url) + '"' + ext(l.url) + '>' + esc(l.label) + '</a>';
+    }).join(" · ");
+    $("service").innerHTML = '<h2>Professional Service</h2>' +
+      (prof ? '<p class="note">Reviewer profile: ' + prof + '</p>' : '') +
+      '<ul class="service">' + (s.roles || []).map(function (r) {
+        return '<li><strong>[' + esc(r.role) + ']</strong> ' + esc(r.venues) + '</li>';
+      }).join("") + '</ul>';
+  }
+
+  /* ---------- FOOTER ---------- */
+  function renderFooter() {
+    var p = window.PROFILE;
+    $("footer").innerHTML = '<p>© ' + new Date().getFullYear() + ' ' + esc(p.name) +
+      ' · Last updated ' + esc(p.lastUpdated) + '</p>';
+  }
+
+  renderProfile();
+  renderResearch();
+  renderNews();
+  renderPublications();
+  renderEntries("education", "Education", window.EDUCATION);
+  renderEntries("talks", "Talks", window.TALKS);
+  renderService();
+  renderFooter();
+})();
