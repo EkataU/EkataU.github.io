@@ -268,6 +268,11 @@ h3.group { font-family: "Inter", sans-serif; font-size: 0.95rem; color: var(--ac
   font-style: normal; font-family: "Inter", sans-serif; font-size: 0.75rem; font-weight: 600;
   background: var(--badge-bg); color: var(--accent); padding: 2px 8px; border-radius: 4px; margin-right: 6px;
 }
+.rank { font-style: normal; font-family: "Inter", sans-serif; font-size: 0.72rem; font-weight: 600; color: #6b46c1; background: #f1ebfb; padding: 1px 7px; border-radius: 4px; white-space: nowrap; }
+.pub-num { font-family: "JetBrains Mono", monospace; font-size: 0.8rem; color: var(--muted); }
+.view-toggle { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; font-family: "Inter", sans-serif; }
+.view-toggle button { font: 500 0.8rem "Inter", sans-serif; cursor: pointer; background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; }
+.view-toggle button.active { color: var(--accent); border-color: var(--accent); background: var(--badge-bg); }
 .award { color: var(--award); font-style: normal; font-family: "Inter", sans-serif; font-size: 0.8rem; }
 .plinks { margin-top: 4px; font-family: "Inter", sans-serif; font-size: 0.85rem; display: flex; gap: 6px; }
 .plinks a { border: 1px solid var(--line); padding: 1px 9px; border-radius: 4px; }

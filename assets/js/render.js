@@ -8,7 +8,7 @@
      renderResearch()     → #research      (content/research.js)
      renderNews()         → #news          (content/news.js)
      renderPublications() → #publications  (content/publications.js)
-     renderEntries()      → #education, #talks
+     renderEntries()      → #conferences, #teaching, #education
      renderService()      → #service       (content/cv-sections.js)
      renderFooter()       → #footer
 
@@ -85,46 +85,70 @@
       btn.textContent = $("news").classList.contains("expanded") ? "Show less" : "Show all news"; };
   }
 
-  /* ---------- PUBLICATIONS ---------- */
+  /* ---------- PUBLICATIONS ----------
+     Two views, chosen with the "View by" buttons:
+       Topic → groups from PUB_GROUPS (filter buttons per topic)
+       Type  → Conference Papers / Journal Articles / Book Chapters (like the CV)  */
+  var TYPES = [
+    { key: "Conference",   heading: "Conference Papers", prefix: "C" },
+    { key: "Journal",      heading: "Journal Articles",  prefix: "J" },
+    { key: "Book Chapter", heading: "Book Chapters",     prefix: "B" }
+  ];
   function highlightMe(authors) {
     var me = window.PROFILE ? window.PROFILE.name : "";
     return esc(authors).replace(esc(me), '<span class="me">' + esc(me) + '</span>');
   }
-  function paperHTML(p) {
+  function paperHTML(p, label) {
     var title = p.url
       ? '<a class="title" href="' + esc(p.url) + '"' + ext(p.url) + '>' + esc(p.title) + '</a>'
       : '<span class="title">' + esc(p.title) + '</span>';
     var links = Object.keys(p.links || {}).map(function (k) {
       return '<a href="' + esc(p.links[k]) + '"' + ext(p.links[k]) + '>' + esc(k) + '</a>';
     }).join("");
-    return '<li>' + title +
+    return '<li>' + (label ? '<span class="pub-num">[' + label + ']</span> ' : '') + title +
       '<div class="authors">' + highlightMe(p.authors) + '</div>' +
       '<div class="venue"><span class="badge">' + esc(p.badge) + '</span>' + esc(p.venue) +
+        (p.rank ? ' <span class="rank">' + esc(p.rank) + '</span>' : '') +
         (p.award ? ' · <strong class="award">' + esc(p.award) + '</strong>' : '') + '</div>' +
       (links ? '<div class="plinks">' + links + '</div>' : '') +
       '</li>';
   }
+  var pubView = "topic";
   function renderPublications() {
     var pubs = window.PUBLICATIONS || [], groups = window.PUB_GROUPS || [];
     var scholar = (window.PROFILE.links.filter(function (l) { return /scholar/i.test(l.label); })[0] || {}).url;
+    var count = function (t) { return pubs.filter(function (p) { return p.type === t; }).length; };
+    var nC = count("Conference"), nJ = count("Journal"), nB = count("Book Chapter");
 
     var html = '<h2>Publications</h2>' +
-      '<p class="note">' + pubs.length + ' publications' +
-        (scholar ? ' · full list on <a href="' + esc(scholar) + '" target="_blank" rel="noopener">Google Scholar</a>' : '') + '</p>' +
-      '<div class="filters"><button class="active" data-f="all">All</button>' +
-        groups.map(function (g) { return '<button data-f="' + g.key + '">' + esc(g.label) + '</button>'; }).join("") +
-      '</div>';
+      '<p class="note">' + pubs.length + ' publications: ' + nC + ' conference papers, ' + nJ + ' journal articles, ' + nB + ' book chapters' +
+        (scholar ? ' · <a href="' + esc(scholar) + '" target="_blank" rel="noopener">Google Scholar</a>' : '') + '</p>' +
+      '<div class="view-toggle"><span class="opt-label">View by</span>' +
+        '<button data-v="topic"' + (pubView === "topic" ? ' class="active"' : '') + '>Topic</button>' +
+        '<button data-v="type"' + (pubView === "type" ? ' class="active"' : '') + '>Type</button></div>';
 
-    groups.forEach(function (g) {
-      var list = pubs.filter(function (p) { return p.group === g.key; });
-      if (!list.length) return;
-      html += '<div class="pub-group" data-g="' + g.key + '">' +
-              '<h3 class="group">' + esc(g.heading) + '</h3>' +
-              '<ul class="pubs">' + list.map(paperHTML).join("") + '</ul></div>';
-    });
+    if (pubView === "topic") {
+      html += '<div class="filters"><button class="active" data-f="all">All</button>' +
+        groups.map(function (g) { return '<button data-f="' + g.key + '">' + esc(g.label) + '</button>'; }).join("") + '</div>';
+      groups.forEach(function (g) {
+        var list = pubs.filter(function (p) { return p.group === g.key; });
+        if (!list.length) return;
+        html += '<div class="pub-group" data-g="' + g.key + '"><h3 class="group">' + esc(g.heading) + '</h3>' +
+                '<ul class="pubs">' + list.map(function (p) { return paperHTML(p); }).join("") + '</ul></div>';
+      });
+    } else {
+      TYPES.forEach(function (t) {
+        var list = pubs.filter(function (p) { return p.type === t.key; });
+        if (!list.length) return;
+        html += '<div class="pub-group"><h3 class="group">' + t.heading + '</h3><ul class="pubs">' +
+          list.map(function (p, i) { return paperHTML(p, t.prefix + (i + 1)); }).join("") + '</ul></div>';
+      });
+    }
     $("publications").innerHTML = html;
 
-    // filter buttons
+    document.querySelectorAll("#publications .view-toggle button").forEach(function (b) {
+      b.onclick = function () { pubView = b.dataset.v; renderPublications(); };
+    });
     var buttons = document.querySelectorAll("#publications .filters button");
     buttons.forEach(function (b) {
       b.onclick = function () {
@@ -177,8 +201,9 @@
   renderResearch();
   renderNews();
   renderPublications();
+  renderEntries("conferences", "Conferences &amp; Talks", window.CONFERENCES);
+  renderEntries("teaching", "Teaching Experience", window.TEACHING);
   renderEntries("education", "Education", window.EDUCATION);
-  renderEntries("talks", "Talks &amp; Teaching", window.TALKS);
   renderService();
   renderFooter();
   watchScroll();

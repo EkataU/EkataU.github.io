@@ -19,7 +19,7 @@ EkataU.github.io/
 │   ├── lab.js              text of the interactive Lab Bench experiments
 │   ├── news.js             news items (newest first)
 │   ├── publications.js     papers + publication groups/filters
-│   └── cv-sections.js      education, talks, professional service
+│   └── cv-sections.js      education, conferences & talks, teaching, service
 │
 ├── images/                 ← 🖼️  photos
 │   └── profile.jpg         your profile photo (add this file)
@@ -77,7 +77,9 @@ Paste a new line as the **first** item:
 },
 ```
 - Your name is **bolded automatically**.
-- `group` is `"nlp"`, `"vision"` or `"antenna"` (to add a new group, edit `PUB_GROUPS` at the bottom of the file).
+- `group` is `"nlp"`, `"vision"`, `"antenna"` or `"edu"` (to add a new group, edit `PUB_GROUPS` at the bottom of the file).
+- `type` is `"Conference"`, `"Journal"` or `"Book Chapter"`: the **View by: Type** button groups papers this way, numbered [C1], [J1], [B1] like the CV.
+- `rank` is an optional venue-rank tag, e.g. `"CORE A*"`.
 - The publication count updates itself.
 - Tip: add an `alphaXiv` link by swapping `arxiv.org` for `alphaxiv.org` in the arXiv URL.
 
@@ -91,7 +93,9 @@ Upload your CV named exactly **`cv.pdf`** to `files/`. Both CV links on the site
 Each item in `bio: [ ... ]` is one paragraph. Each line in `links: [ ... ]` is one link.
 
 ### Research interests → `content/research.js`
-### Education, talks, reviewing → `content/cv-sections.js`
+### Education, conferences, teaching, reviewing → `content/cv-sections.js`
+- `EDUCATION`, `CONFERENCES` (talks, attended/presented), `TEACHING`, `SERVICE`.
+- Labels in square brackets, e.g. `<strong>[Presented]</strong>`, show the role.
 Add a reviewing venue to the right role, newest first:
 ```js
 { role: "Reviewer", venues: "ACL 2027, EMNLP 2026" },

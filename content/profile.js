@@ -51,7 +51,8 @@ window.PROFILE = {
   awards: [
     { title: "ACRT Rising Star 2025 (shortlisted): survey on engagingness in dialogue systems", year: "2026" },
     { title: "Certificate of Academic Excellence, Portland State University (Fall 2025, Winter 2026, Spring 2026)", year: "2025–26" },
-    { title: "Editor's Pick, Optics Continuum (deep-tissue fluorescence imaging paper)", year: "2022" }
+    { title: "Editors' Pick, Optics Continuum (deep-tissue fluorescence imaging paper)", year: "2022" },
+    { title: "Ranked second, M.Tech., National Institute of Technology Durgapur", year: "2017" }
   ],
 
   // Email written out as text (some browsers block "mailto" links)
